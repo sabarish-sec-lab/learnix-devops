@@ -22,34 +22,34 @@
 ## Architecture Overview
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                    Ubuntu Server (VM/Bare Metal)                 │
-│                                                                  │
+┌────────────────────────────────────────────────────────────────┐
+│                    Ubuntu Server (VM/Bare Metal)               │
+│                                                                │
 │  ┌──────────┐    ┌──────────────┐    ┌──────────────────────┐  │
 │  │  UFW     │    │    Nginx     │    │   Fail2Ban           │  │
 │  │ Firewall │───▶│  Web Server  │    │  (Brute-Force Prot.) │  │
 │  │ 22/80/443│    │  (monitored) │    └──────────────────────┘  │
-│  └──────────┘    └──────┬───────┘                               │
-│                         │ logs                                   │
+│  └──────────┘    └──────┬───────┘                              │
+│                         │ logs                                 │
 │  ┌──────────────────────▼───────────────────────────────────┐  │
-│  │              /var/log/learnix/  (Central Logging)         │  │
-│  │   central.log │ security.log │ alerts.log │ master.log    │  │
-│  │   events.log (JSON) │ events.db (SQLite)                  │  │
+│  │              /var/log/learnix/  (Central Logging)        │  │
+│  │   central.log │ security.log │ alerts.log │ master.log   │  │
+│  │   events.log (JSON) │ events.db (SQLite)                 │  │
 │  └──────────────────────▲───────────────────────────────────┘  │
-│                         │ writes                                 │
+│                         │ writes                               │
 │  ┌──────────────────────┴───────────────────────────────────┐  │
-│  │                    monitor.sh (Watchdog)                   │  │
-│  │   Runs every 1 min via cron                               │  │
-│  │   Detects: is nginx running?                              │  │
+│  │                    monitor.sh (Watchdog)                 │  │
+│  │   Runs every 1 min via cron                              │  │
+│  │   Detects: is nginx running?                             │  │
 │  │   If DOWN → auto-restart (up to 3 attempts)              │  │
-│  │   Logs every event to events.log + SQLite DB              │  │
+│  │   Logs every event to events.log + SQLite DB             │  │
 │  └──────────────────────────────────────────────────────────┘  │
-│                                                                  │
-│  ┌───────────────┐   ┌──────────────┐   ┌──────────────────┐  │
-│  │   setup.sh    │   │  harden.sh   │   │ health-check.sh  │  │
-│  │  (bootstrap)  │   │  (security)  │   │  (daily report)  │  │
-│  └───────────────┘   └──────────────┘   └──────────────────┘  │
-└─────────────────────────────────────────────────────────────────┘
+│                                                                │
+│  ┌───────────────┐   ┌──────────────┐   ┌──────────────────┐   │
+│  │   setup.sh    │   │  harden.sh   │   │ health-check.sh  │   │
+│  │  (bootstrap)  │   │  (security)  │   │  (daily report)  │   │
+│  └───────────────┘   └──────────────┘   └──────────────────┘   │
+└────────────────────────────────────────────────────────────────┘
 ```
 
 ---
@@ -136,13 +136,13 @@ sudo ./scripts/setup.sh
 [INFO] System packages updated successfully.
 [INFO] nginx installed successfully.
 ...
-✔ Infrastructure Setup Successful
+ Infrastructure Setup Successful
 
 Services Running:
-  ✔ nginx
-  ✔ rsyslog
-  ✔ fail2ban
-  ✔ cron
+   nginx
+   rsyslog
+   fail2ban
+   cron
 ```
 
 ---
@@ -164,16 +164,16 @@ sudo ./scripts/harden.sh
 
 **Expected output:**
 ```
-✔ System Hardening Applied Successfully
+   System Hardening Applied Successfully
 
 Hardening Checklist:
-  ✔ SSH: Root login disabled, max 3 auth tries
-  ✔ UFW Firewall: Only ports 22, 80, 443 open
-  ✔ Fail2Ban: 3-strike ban on SSH + Nginx
-  ✔ Kernel: SYN flood protection, ASLR, no IP forwarding
-  ✔ File Permissions: /etc/shadow, sshd_config locked down
-  ✔ Nginx: Security headers, version token hidden
-  ✔ Audit Logging: Sensitive file access monitored
+   SSH: Root login disabled, max 3 auth tries
+   UFW Firewall: Only ports 22, 80, 443 open
+   Fail2Ban: 3-strike ban on SSH + Nginx
+   Kernel: SYN flood protection, ASLR, no IP forwarding
+   File Permissions: /etc/shadow, sshd_config locked down
+   Nginx: Security headers, version token hidden
+   Audit Logging: Sensitive file access monitored
 ```
 
 ---
@@ -330,110 +330,6 @@ watch -n1 "cat /var/log/learnix/CRITICAL_ALERTS.log 2>/dev/null || echo 'No crit
 ```
 
 **Logrotate:** Daily rotation, 7-day retention, compressed (.gz)
-
----
-
-## Video Walkthrough Guide
-
-> See [Video Flow](#) section below for the exact script to follow during recording.
-
-### Recommended Tools
-- **Screen recorder:** OBS Studio / SimpleScreenRecorder / Windows built-in (Win+G)
-- **Terminal:** Split into 2 panes (use `tmux` or two terminal windows)
-- **Optional:** `asciinema rec` for terminal-only recording
-
-### Video Script (5–8 minutes)
-
-**[0:00 – 0:30] Introduction**
-```
-"Hi, I'm Sabarish R, Track 2 Linux & DevOps intern at Learnix Labs.
-In this walkthrough I'll demonstrate automated infrastructure setup,
-system hardening, and resilience — specifically: killing a service,
-watching it auto-recover, and proving it through logs."
-```
-
-**[0:30 – 2:00] Run setup.sh**
-```bash
-# Show directory structure first
-ls -la learnix-devops/
-cat learnix-devops/scripts/setup.sh   # briefly scroll through
-
-# Run it
-sudo ./learnix-devops/scripts/setup.sh
-```
-Point out: package installs, nginx starting, cron being configured, log dir created.
-
-**[2:00 – 3:00] Run harden.sh**
-```bash
-sudo ./learnix-devops/scripts/harden.sh
-
-# After: verify
-sudo ufw status verbose
-sudo fail2ban-client status
-```
-
-**[3:00 – 3:30] Show cron is live**
-```bash
-cat /etc/cron.d/learnix
-tail -f /var/log/learnix/cron.log
-# Wait 60 seconds — show a monitor entry appearing
-```
-
-**[3:30 – 5:00] RESILIENCE DEMO — The Key Part**
-
-Split screen: monitor on left, kill command on right.
-
-```bash
-# Left terminal — start live watch
-sudo ./learnix-devops/scripts/monitor.sh --watch
-
-# Right terminal — kill nginx
-sudo kill -9 $(cat /run/nginx.pid 2>/dev/null || systemctl show -p MainPID nginx | cut -d= -f2)
-```
-
-Watch left terminal show:
-- `● RUNNING | nginx | PID: 1234` → then immediately →
-- `✖ DOWN | nginx | Initiating recovery...`
-- `[WARN] Recovery attempt 1/3`
-- `[OK] RECOVERED. New PID: 5678`
-
-**[5:00 – 6:00] Show the Logs**
-
-```bash
-# JSON event log
-tail -20 /var/log/learnix/events.log
-
-# Pretty print
-cat /var/log/learnix/events.log | python3 -c "
-import sys, json
-for line in sys.stdin:
-    try:
-        d = json.loads(line.strip())
-        print(f\"[{d['timestamp']}] {d['event']:25} → {d['message']}\")
-    except: pass
-"
-
-# SQLite DB
-sqlite3 /var/log/learnix/events.db "SELECT timestamp, event_type, message FROM events ORDER BY id DESC LIMIT 10;"
-```
-
-**[6:00 – 6:30] Dashboard + Health Check**
-
-```bash
-sudo ./learnix-devops/scripts/monitor.sh --dashboard
-
-# Run health check manually (normally runs at 6 AM via cron)
-sudo ./learnix-devops/scripts/health-check.sh
-cat /var/log/learnix/health-report-$(date +%Y%m%d).txt
-```
-
-**[6:30 – 7:00] GitHub + Closing**
-
-Show the GitHub repo, README, progress log. Close with:
-```
-"All scripts, configs, README, and progress log are in the public
-repo. Links in the submission form."
-```
 
 ---
 
