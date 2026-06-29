@@ -1,0 +1,32 @@
+# Learnix Labs DevOps — .gitignore
+
+# Runtime logs (stored in /var/log/learnix, not the repo)
+logs/*.log
+logs/*.db
+
+# Keep the placeholder
+!logs/.gitkeep
+
+# SSH keys / secrets (never commit)
+*.pem
+*.key
+*.crt
+id_rsa*
+.env
+
+# Backup files
+*.bak
+*.bak.*
+
+# OS clutter
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Editor
+.vscode/
+.idea/
+*.swp
