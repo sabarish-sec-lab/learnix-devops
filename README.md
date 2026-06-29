@@ -1,7 +1,7 @@
-# Learnix Labs — Linux & DevOps Internship (Weeks 3 & 4)
+# Learnix Labs — Linux & DevOps Internship
 
 **Intern:** Sabarish R  
-**Track:** Track 2 — Linux & DevOps  
+**Track:**  Linux & DevOps  
 **Phase:** Final Phase — Infrastructure, Hardening & Resilience
 
 ---
@@ -27,7 +27,7 @@
 │                                                                │
 │  ┌──────────┐    ┌──────────────┐    ┌──────────────────────┐  │
 │  │  UFW     │    │    Nginx     │    │   Fail2Ban           │  │
-│  │ Firewall │───▶│  Web Server  │    │  (Brute-Force Prot.) │  │
+│  │ Firewall │──> │  Web Server  │    │  (Brute-Force Prot.) │  │
 │  │ 22/80/443│    │  (monitored) │    └──────────────────────┘  │
 │  └──────────┘    └──────┬───────┘                              │
 │                         │ logs                                 │
@@ -337,19 +337,19 @@ watch -n1 "cat /var/log/learnix/CRITICAL_ALERTS.log 2>/dev/null || echo 'No crit
 
 | Control | Implemented | How to Verify |
 |---------|-------------|---------------|
-| Root SSH login disabled | ✔ | `grep PermitRootLogin /etc/ssh/sshd_config` |
-| Max 3 SSH auth tries | ✔ | `grep MaxAuthTries /etc/ssh/sshd_config` |
-| UFW firewall enabled | ✔ | `sudo ufw status verbose` |
-| Only ports 22/80/443 open | ✔ | `sudo ufw status numbered` |
-| Fail2Ban active | ✔ | `sudo fail2ban-client status` |
-| SYN flood protection | ✔ | `sysctl net.ipv4.tcp_syncookies` |
-| ASLR enabled | ✔ | `sysctl kernel.randomize_va_space` |
-| IP forwarding disabled | ✔ | `sysctl net.ipv4.ip_forward` |
-| /etc/shadow permissions | ✔ | `ls -l /etc/shadow` (should be 640) |
-| Nginx security headers | ✔ | `curl -I http://localhost` |
-| Nginx version hidden | ✔ | `curl -I http://localhost` (no Server version) |
-| Audit logging active | ✔ | `auditctl -l` |
-| Log rotation configured | ✔ | `cat /etc/logrotate.d/learnix` |
+| Root SSH login disabled | ✓ | `grep PermitRootLogin /etc/ssh/sshd_config` |
+| Max 3 SSH auth tries | ✓ | `grep MaxAuthTries /etc/ssh/sshd_config` |
+| UFW firewall enabled | ✓ | `sudo ufw status verbose` |
+| Only ports 22/80/443 open | ✓ | `sudo ufw status numbered` |
+| Fail2Ban active | ✓ | `sudo fail2ban-client status` |
+| SYN flood protection | ✓ | `sysctl net.ipv4.tcp_syncookies` |
+| ASLR enabled | ✓ | `sysctl kernel.randomize_va_space` |
+| IP forwarding disabled | ✓ | `sysctl net.ipv4.ip_forward` |
+| /etc/shadow permissions | ✓ | `ls -l /etc/shadow` (should be 640) |
+| Nginx security headers | ✓ | `curl -I http://localhost` |
+| Nginx version hidden | ✓ | `curl -I http://localhost` (no Server version) |
+| Audit logging active | ✓ | `auditctl -l` |
+| Log rotation configured | ✓ | `cat /etc/logrotate.d/learnix` |
 
 ---
 
@@ -361,5 +361,3 @@ GitHub: [SabarishR08](https://github.com/SabarishR08)
 Portfolio: [sabarishr08.vercel.app](https://sabarishr08.vercel.app)
 
 ---
-
-*Learnix Labs Internship Program — Track 2: Linux & DevOps | Weeks 3 & 4*
