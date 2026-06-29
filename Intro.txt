@@ -1,0 +1,4 @@
+"Hi, I'm Sabarish R, Linux & DevOps intern.
+
+In this walkthrough I'll demonstrate automated infrastructure setup, system hardening, and resilience — specifically:
+killing a service,watching it auto-recover, and proving it through logs."
